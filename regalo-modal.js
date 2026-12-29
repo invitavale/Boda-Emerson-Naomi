@@ -152,8 +152,8 @@
     window.closeGiftModal = closeGiftModal;
     window.showGifts = openGiftModal; // compatibilidad con onclick="showGifts()"
     /* ----- Código de vestimenta (imagen flotante) ----- */
-    const DRESS_IMG = 'codigo-vestimenta.jpg?v=5';
-    const DRESS_IMG_MOVIL = 'codigo-vestimenta-movil.jpg?v=5';
+    const DRESS_IMG = 'codigo-vestimenta.jpg?v=7';
+    const DRESS_IMG_MOVIL = 'codigo-vestimenta-movil.jpg?v=7';
 
     function buildDress() {
         if (document.getElementById('rgDressOverlay')) return;

@@ -3,37 +3,89 @@
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (editar para cada boda) ----------
-const FECHA_BODA = '2027-03-27T16:00:00-04:00';
+const FECHA_BODA = '2027-03-20T16:00:00-04:00';
+// Lugares por invitación cuando el enlace no trae ?pases= ni ?invitados= (esta boda: 1 persona)
+const PASES_POR_DEFECTO = 1;
 // Número de WhatsApp que recibe las confirmaciones (solo dígitos, con código de país).
 // Ejemplo: '18095551234'. Si queda vacío, el formulario solo muestra el mensaje de gracias.
 const RSVP_WHATSAPP = '';
 const UBICACIONES = {
-    // PENDIENTE: enlaces reales de Google Maps
-    ceremony: 'https://www.google.com/maps/search/?api=1&query=Santiago+de+los+Caballeros',
-    reception: 'https://www.google.com/maps/search/?api=1&query=Santiago+de+los+Caballeros'
+    // Casa Dede, Calle Rafael Abreu Licairac 250, Santo Domingo
+    ceremony: 'https://maps.app.goo.gl/iWoVJ5UFkkLNQhKLA',
+    reception: 'https://maps.app.goo.gl/iWoVJ5UFkkLNQhKLA'
 };
 
 let isPlaying = false;
 let pasesMax = 0;
 
-// ---------- Intro: sobre de dos puertas ----------
+// ---------- Intro: hoja de papel que se rasga en dos ----------
+// Genera una línea de rasgado natural (ondas + fibras) y recorta las dos mitades con ella.
+function crearRuido(semilla) {
+    const g = [];
+    let r = semilla;
+    for (let i = 0; i < 2048; i++) { r = (r * 16807) % 2147483647; g.push((r / 2147483647) * 2 - 1); }
+    return function (x) {
+        const i = Math.floor(x), f = x - i, t = f * f * (3 - 2 * f);
+        return g[((i % 2048) + 2048) % 2048] * (1 - t) + g[(((i + 1) % 2048) + 2048) % 2048] * t;
+    };
+}
+function fbm(n, x, oct) {
+    let a = 1, s = 0, fr = 1, tot = 0;
+    for (let k = 0; k < oct; k++) { s += a * n(x * fr); tot += a; a *= 0.5; fr *= 2.1; }
+    return s / tot;
+}
+function construirRasgado(hoja) {
+    const W = hoja.clientWidth, H = hoja.clientHeight;
+    const nG = crearRuido(911), nM = crearRuido(337), nF = crearRuido(5021), nB = crearRuido(77), nC = crearRuido(1999);
+    const ys = [], fibA = [], fibB = [], xs = [];
+    const amp = Math.min(30, H * 0.035);
+    for (let x = -4; x <= W + 4; x += 2.5) {
+        const u = x / W;
+        const y = H * 0.53 + (u - 0.5) * H * 0.045           // leve inclinación
+            + amp * fbm(nG, x / 95, 4)                        // ondas grandes
+            + 6 * fbm(nM, x / 21, 3)                          // ondas medianas
+            + 1.6 * nF(x / 2.4) + 0.7 * nF(x / 1.1 + 40);     // dientes finos
+        xs.push(x); ys.push(y);
+        // fibras blancas que asoman en cada borde
+        fibA.push(y + 2 + 4.5 * Math.abs(nB(x / 1.7)) + (Math.abs(nC(x / 0.9)) > 0.86 ? 5 : 0));
+        fibB.push(y - 1.5 - 3.5 * Math.abs(nC(x / 1.9)));
+    }
+    const pts = function (arr, rev) {
+        const out = arr.map(function (y, i) { return xs[i].toFixed(1) + 'px ' + y.toFixed(1) + 'px'; });
+        return (rev ? out.reverse() : out).join(',');
+    };
+    const set = function (sel, clip) { hoja.querySelector(sel).style.clipPath = clip; };
+    set('.intro-arriba .im-papel', 'polygon(-4px -4px,' + (W + 4) + 'px -4px,' + pts(ys, true) + ')');
+    set('.intro-arriba .im-fibra', 'polygon(-4px -4px,' + (W + 4) + 'px -4px,' + pts(fibA, true) + ')');
+    set('.intro-abajo .im-papel', 'polygon(' + pts(ys, false) + ',' + (W + 4) + 'px ' + (H + 4) + 'px,-4px ' + (H + 4) + 'px)');
+    set('.intro-abajo .im-fibra', 'polygon(' + pts(fibB, false) + ',' + (W + 4) + 'px ' + (H + 4) + 'px,-4px ' + (H + 4) + 'px)');
+    // las mitades giran desde el extremo derecho del rasgado: se abre primero por la izquierda
+    const yDer = ys[ys.length - 1].toFixed(1);
+    hoja.querySelectorAll('.intro-mitad').forEach(function (m) { m.style.transformOrigin = W + 'px ' + yDer + 'px'; });
+}
+
 function setupIntroEnvelope() {
     const overlay = document.getElementById('introOverlay');
     if (!overlay) { enterInvitation(); return; }
     let opened = false;
     document.documentElement.style.overflow = 'hidden';
     window.scrollTo(0, 0);
+    const hoja = overlay.querySelector('.intro-hoja');
+    if (hoja) {
+        construirRasgado(hoja);
+        window.addEventListener('resize', function () { if (!opened) construirRasgado(hoja); });
+    }
 
     function open() {
         if (opened) return;
         opened = true;
         startMusic();
-        enterInvitation();
         overlay.classList.add('is-opening');
+        setTimeout(enterInvitation, 700);
         setTimeout(function () {
             document.documentElement.style.overflow = '';
             overlay.remove();
-        }, 3200);
+        }, 3400);
     }
     overlay.addEventListener('click', open);
     overlay.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(); });
@@ -143,7 +195,7 @@ function initializeGuests() {
     const invitados = (params.get('invitados') || '').split(',').map(function (n) { return n.trim(); }).filter(Boolean);
     const familia = (params.get('familia') || '').trim();
     let pases = parseInt(params.get('pases'), 10);
-    if (!(pases > 0)) pases = invitados.length || 0;
+    if (!(pases > 0)) pases = invitados.length || PASES_POR_DEFECTO;
     if (!pases) return;
 
     pasesMax = pases;
@@ -160,7 +212,11 @@ function initializeGuests() {
         if (nombreInput && !nombreInput.value) nombreInput.value = invitados[0] || ('Familia ' + familia);
     }
     const personas = document.getElementById('rPersonas');
-    if (personas) {
+    if (personas && pases === 1) {
+        // Invitación personal: no se pregunta el número de personas
+        personas.value = 1;
+        document.getElementById('campoPersonas').classList.add('is-hidden');
+    } else if (personas) {
         personas.max = pases;
         personas.placeholder = '(Máximo ' + pases + (pases === 1 ? ' persona)' : ' personas)');
     }
@@ -174,7 +230,7 @@ function initializeRSVP() {
     const campoPersonas = document.getElementById('campoPersonas');
     const error = document.getElementById('rsvpError');
     asiste.addEventListener('change', function () {
-        campoPersonas.classList.toggle('is-hidden', asiste.value === 'no');
+        campoPersonas.classList.toggle('is-hidden', asiste.value === 'no' || pasesMax === 1);
     });
 
     form.addEventListener('submit', function (e) {
@@ -183,7 +239,7 @@ function initializeRSVP() {
         const nombre = document.getElementById('rNombre').value.trim();
         const tel = document.getElementById('rTel').value.trim();
         const va = asiste.value === 'si';
-        const personas = parseInt(document.getElementById('rPersonas').value, 10);
+        const personas = pasesMax === 1 ? 1 : parseInt(document.getElementById('rPersonas').value, 10);
         const mensaje = document.getElementById('rMensaje').value.trim();
 
         if (!nombre) { error.textContent = 'Por favor escribe tu nombre.'; return; }
@@ -206,7 +262,7 @@ function initializeRSVP() {
         }
         showToast(va ? '¡Gracias por confirmar! Te esperamos.' : 'Gracias por avisarnos. ¡Te extrañaremos!');
         form.reset();
-        campoPersonas.classList.remove('is-hidden');
+        campoPersonas.classList.toggle('is-hidden', pasesMax === 1);
     });
 }
 

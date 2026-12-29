@@ -70,54 +70,61 @@ button { font: inherit; color: inherit; }
 [data-rt="4"]::before { background-image: var(--rasgo-4); }
 [data-rt="5"]::before { background-image: var(--rasgo-5); }
 
-/* ---------- Intro: papel crema que se rasga en dos ---------- */
+/* ---------- Intro: hoja de papel con sello que se rasga ---------- */
 .intro-overlay {
     position: fixed; inset: 0; z-index: 10050; overflow: hidden;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.intro-mitad {
-    position: absolute; left: 0; right: 0; height: 53%;
-    background: var(--crema);
-    transition: transform 1.9s cubic-bezier(.65,0,.25,1) .45s, filter .4s ease;
-    will-change: transform;
-}
-.intro-arriba { top: 0; }
-.intro-abajo { bottom: 0; }
-.intro-mitad::after {
-    content: ""; position: absolute; left: -2px; right: -2px; height: 60px;
-    background: var(--rasgo-crema) center / 100% 100% no-repeat;
-}
-.intro-arriba::after { bottom: -59px; transform: scale(-1, -1); }
-.intro-abajo::after { top: -59px; }
+.intro-hoja { position: absolute; inset: 0; }
+.intro-mitad { position: absolute; inset: 0; will-change: transform; }
+.intro-arriba { z-index: 1; }
+.intro-abajo  { z-index: 2; }
+.im-papel, .im-fibra { position: absolute; inset: 0; }
+/* El papel que envió el cliente como fondo */
+.im-papel { background: #f3e7d6 url("papel-textura.jpg?v=1") center / cover no-repeat; }
+/* Fibras del borde rasgado: el corazón blanco del papel */
+.im-fibra { background: #fdf8ef; }
+.intro-abajo .im-fibra { opacity: 0; transition: opacity .25s ease .3s; }
+
 .intro-centro {
-    position: absolute; inset: 0; z-index: 2;
+    position: absolute; inset: 0; z-index: 3;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 2rem; transition: opacity .6s ease, transform .6s ease;
+    text-align: center; padding: 2rem; color: var(--tinta);
+    transition: opacity .45s ease, transform .6s ease;
 }
 .intro-kicker { font-family: var(--serif); text-transform: uppercase; letter-spacing: .45em; margin-right: -.45em; font-size: .95rem; }
 .intro-sello {
-    width: 132px; height: 132px; margin: 1.8rem auto 1.6rem; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #3a3a3a, #111 70%);
-    color: #F6F4EF; display: flex; align-items: center; justify-content: center; gap: .1em;
-    font-family: var(--script); font-size: 3.1rem; line-height: 1;
-    box-shadow: 0 0 0 6px var(--crema), 0 0 0 7px #141414, 0 14px 28px -10px rgba(0,0,0,.55);
-    animation: sello-latido 2.4s ease-in-out infinite;
+    display: block; width: min(58vw, 230px); height: auto; margin: 1.4rem auto 1.2rem;
+    filter: drop-shadow(0 10px 14px rgba(90,60,20,.28));
+    animation: sello-latido 2.6s ease-in-out infinite;
 }
-.intro-sello i { font-style: normal; font-size: .7em; opacity: .85; }
-@keyframes sello-latido { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes sello-latido { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
 .intro-fecha { font-family: var(--serif); letter-spacing: .3em; margin-right: -.3em; font-size: 1.05rem; }
 .intro-hint {
     margin-top: 2.6rem; font-family: var(--sans); font-size: .7rem; letter-spacing: .32em; margin-right: -.32em;
     text-transform: uppercase; color: var(--gris); animation: hint-parpadeo 2.4s ease-in-out infinite;
 }
 @keyframes hint-parpadeo { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* Al abrir: el contenido se desvanece y el papel se rasga empezando por la izquierda */
 .intro-overlay.is-opening { cursor: default; pointer-events: none; }
-.intro-overlay.is-opening .intro-centro { opacity: 0; transform: scale(1.06); }
-.intro-overlay.is-opening .intro-mitad { filter: drop-shadow(0 0 14px rgba(0,0,0,.35)); }
-.intro-overlay.is-opening .intro-arriba { transform: translateY(-118%); }
-.intro-overlay.is-opening .intro-abajo { transform: translateY(118%); }
+.intro-overlay.is-opening .intro-centro { opacity: 0; transform: scale(.96); }
+.intro-overlay.is-opening .intro-abajo .im-fibra { opacity: 1; }
+.intro-overlay.is-opening .intro-mitad { filter: drop-shadow(0 4px 9px rgba(60,40,15,.35)); }
+.intro-overlay.is-opening .intro-arriba { animation: rasgar-arriba 2.7s cubic-bezier(.55,0,.3,1) .35s forwards; }
+.intro-overlay.is-opening .intro-abajo  { animation: rasgar-abajo 2.7s cubic-bezier(.55,0,.3,1) .35s forwards; }
+@keyframes rasgar-arriba {
+    0%   { transform: none; }
+    30%  { transform: translateY(-1.5%) rotate(4deg); }
+    100% { transform: translateY(-115%) rotate(9deg); }
+}
+@keyframes rasgar-abajo {
+    0%   { transform: none; }
+    30%  { transform: translateY(1.5%) rotate(-3.5deg); }
+    100% { transform: translateY(115%) rotate(-8deg); }
+}
 @media (prefers-reduced-motion: reduce) {
-    .intro-mitad { transition-duration: .5s; transition-delay: .1s; }
+    .intro-overlay.is-opening .intro-arriba, .intro-overlay.is-opening .intro-abajo { animation-duration: .9s; }
     .intro-sello, .intro-hint { animation: none; }
 }
 

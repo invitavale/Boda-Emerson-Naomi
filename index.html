@@ -4,27 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emerson & Naomi - Invitación de Boda</title>
-    <meta name="description" content="Te invitamos a celebrar nuestra boda el 27 de marzo de 2027.">
+    <meta name="description" content="Te invitamos a celebrar nuestra boda el 20 de marzo de 2027.">
     <meta name="theme-color" content="#141414">
 
     <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://invitavale.com/Boda-chanpam-2B/">
+    <meta property="og:url" content="https://invitavale.com/Boda-Emerson-Naomi/">
     <meta property="og:title" content="Emerson & Naomi · ¡Nos casamos!">
-    <meta property="og:description" content="27 de marzo de 2027 · Te invitamos a celebrar nuestra boda 💍">
-    <meta property="og:image" content="https://invitavale.com/Boda-chanpam-2B/og-portada.jpg?v=5">
-    <meta property="og:image:secure_url" content="https://invitavale.com/Boda-chanpam-2B/og-portada.jpg?v=5">
+    <meta property="og:description" content="20 de marzo de 2027 · Te invitamos a celebrar nuestra boda 💍">
+    <meta property="og:image" content="https://invitavale.com/Boda-Emerson-Naomi/og-portada.jpg?v=5">
+    <meta property="og:image:secure_url" content="https://invitavale.com/Boda-Emerson-Naomi/og-portada.jpg?v=5">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="es_DO">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://invitavale.com/Boda-chanpam-2B/og-portada.jpg?v=5">
+    <meta name="twitter:image" content="https://invitavale.com/Boda-Emerson-Naomi/og-portada.jpg?v=5">
+    <link rel="preload" as="image" href="papel-textura.jpg?v=1">
+    <link rel="preload" as="image" href="sello-en.webp?v=1">
     <link rel="preload" as="image" href="portada-bn.jpg?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Allura&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="estilo.css?v=4">
+    <link rel="stylesheet" href="estilo.css?v=6">
     <link rel="stylesheet" href="regalo-modal.css?v=8">
 </head>
 <body>
@@ -48,15 +50,17 @@
         </defs>
     </svg>
 
-    <!-- Intro: papel que se rasga (tocar para abrir; arranca la música) -->
+    <!-- Intro: hoja de papel con sello que se rasga al tocarla (arranca la música) -->
     <div id="introOverlay" class="intro-overlay" role="button" aria-label="Toca para abrir la invitación">
-        <div class="intro-mitad intro-arriba"></div>
-        <div class="intro-mitad intro-abajo"></div>
-        <div class="intro-centro">
-            <p class="intro-kicker">Nos casamos</p>
-            <div class="intro-sello" aria-hidden="true"><span>E</span><i>&amp;</i><span>N</span></div>
-            <p class="intro-fecha">27 . 03 . 2027</p>
-            <p class="intro-hint">Toca para abrir</p>
+        <div class="intro-hoja">
+            <div class="intro-mitad intro-arriba"><div class="im-fibra"></div><div class="im-papel"></div></div>
+            <div class="intro-mitad intro-abajo"><div class="im-fibra"></div><div class="im-papel"></div></div>
+            <div class="intro-centro">
+                <p class="intro-kicker">Nos casamos</p>
+                <img class="intro-sello" src="sello-en.webp?v=1" alt="Sello E &amp; N" width="618" height="620">
+                <p class="intro-fecha">20 . 03 . 2027</p>
+                <p class="intro-hint">Toca para abrir</p>
+            </div>
         </div>
     </div>
 
@@ -73,10 +77,10 @@
         <!-- 1. PORTADA -->
         <header class="hero-section rasgo-abajo" data-rb="1">
             <img class="hero-bg" src="portada-bn.jpg?v=1" alt="Portada boda Emerson y Naomi">
-            <div class="hero-names" aria-label="Nos casamos: Emerson y Naomi, 27 de marzo de 2027">
+            <div class="hero-names" aria-label="Nos casamos: Emerson y Naomi, 20 de marzo de 2027">
                 <p class="hn-kicker">Nos casamos</p>
                 <p class="hn-names">Emerson &amp; Naomi</p>
-                <p class="hn-fecha">27 . 03 . 2027</p>
+                <p class="hn-fecha">20 . 03 . 2027</p>
             </div>
         </header>
 
@@ -92,9 +96,9 @@
                     <div><span id="seconds">00</span><small>segundos</small></div>
                 </div>
                 <p class="texto">Te esperamos para<br>celebrar nuestra boda</p>
-                <div class="fecha-fila" aria-label="Sábado 27 de marzo de 2027">
+                <div class="fecha-fila" aria-label="Sábado 20 de marzo de 2027">
                     <span class="ff-lado">Sábado</span>
-                    <span class="ff-dia">27</span>
+                    <span class="ff-dia">20</span>
                     <span class="ff-lado">Marzo</span>
                 </div>
                 <p class="ff-anio">2027</p>
@@ -104,10 +108,9 @@
             <section class="sec sec-nombres">
                 <p class="frase">El amor nos ha llevado a este momento mágico. Los invitamos a ser testigos de nuestra promesa de amor.</p>
                 <p class="mini-tit">En compañía de nuestros padres</p>
-                <!-- EDITAR: nombres de los padres (ejemplo) -->
                 <div class="padres">
-                    <p>Ramón Rosario<br>&amp; Carmen Díaz</p>
-                    <p>Daniel Peña<br>&amp; Teresa Gómez</p>
+                    <p>Carlos Jiménez<br>&amp; María Peralta</p>
+                    <p>Daniel Belén<br>&amp; Eugenia Cruz</p>
                 </div>
                 <h1 class="nombres-script">Emerson <span>&amp;</span> Naomi</h1>
                 <p class="nombres-completos">Emerson Belén Cruz<br>&amp; Naomi Jiménez Peralta</p>
@@ -119,19 +122,16 @@
                     <svg class="ico ico-grande"><use href="#i-iglesia"/></svg>
                     <h2 class="tit">Ceremonia</h2>
                     <p class="texto">4:00 p.m.</p>
-                    <!-- EDITAR: cuando confirmen el lugar, poner nombre y dirección aquí y volver a poner el botón:
-                         <button class="btn-negro" onclick="openLocation('ceremony')">Cómo llegar</button> -->
-                    <p class="por-confirmar">Lugar por confirmar</p>
+                    <p class="texto"><strong>Casa Dede</strong><br>Calle Rafael Abreu Licairac 250,<br>Santo Domingo</p>
+                    <button class="btn-negro" onclick="openLocation('ceremony')">Cómo llegar</button>
                 </div>
                 <div class="lugar">
                     <svg class="ico ico-grande"><use href="#i-copas"/></svg>
                     <h2 class="tit">Recepción</h2>
                     <p class="texto">5:00 p.m. a 10:00 p.m.</p>
-                    <!-- EDITAR: cuando confirmen el lugar, poner nombre y dirección aquí y volver a poner el botón:
-                         <button class="btn-negro" onclick="openLocation('reception')">Cómo llegar</button> -->
-                    <p class="por-confirmar">Lugar por confirmar</p>
+                    <p class="texto"><strong>Casa Dede</strong><br>Calle Rafael Abreu Licairac 250,<br>Santo Domingo</p>
+                    <button class="btn-negro" onclick="openLocation('reception')">Cómo llegar</button>
                 </div>
-                <p class="texto aviso-lugar">Muy pronto les compartiremos la ubicación.</p>
             </section>
 
             <!-- 5. FOTO -->
@@ -236,7 +236,7 @@
                 <svg class="ico ico-grande"><use href="#i-confirmar"/></svg>
                 <h2 class="tit">Asistencia</h2>
                 <!-- EDITAR: fecha límite para confirmar -->
-                <p class="texto">Sería un placer para nosotros que pudieran acompañarnos. Agradecemos confirme su asistencia antes del <strong>27 de febrero de 2027</strong>.</p>
+                <p class="texto">Sería un placer para nosotros que pudieran acompañarnos. Agradecemos confirme su asistencia antes del <strong>15 de febrero de 2027</strong>.</p>
                 <form class="rsvp" id="rsvpForm" novalidate>
                     <label class="campo campo-full">
                         <span>Nombre</span>
@@ -271,7 +271,7 @@
                 <img src="foto-bn3.jpg?v=1" alt="Emerson y Naomi" loading="lazy" decoding="async">
                 <figcaption>
                     <span class="ff-script">¡Te esperamos!</span>
-                    <span class="ff-firma">Emerson &amp; Naomi · 27 . 03 . 2027</span>
+                    <span class="ff-firma">Emerson &amp; Naomi · 20 . 03 . 2027</span>
                 </figcaption>
             </figure>
         </main>
@@ -279,7 +279,7 @@
 
     <div id="toast" class="toast" role="status"></div>
 
-    <script src="JAVAB.js?v=32" defer></script>
-    <script src="regalo-modal.js?v=9" defer></script>
+    <script src="JAVAB.js?v=34" defer></script>
+    <script src="regalo-modal.js?v=11" defer></script>
 </body>
 </html>
